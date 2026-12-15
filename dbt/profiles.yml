@@ -1,0 +1,15 @@
+lab:
+  target: dev
+  outputs:
+    dev:   # local, reproducible, no cloud account needed
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../lab.duckdb') }}"
+      schema: analytics
+      threads: 4
+    bq:    # real BigQuery; needs GCP_PROJECT + `gcloud auth application-default login`
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'unset') }}"
+      dataset: analytics
+      location: "{{ env_var('BQ_LOCATION', 'EU') }}"
+      threads: 4

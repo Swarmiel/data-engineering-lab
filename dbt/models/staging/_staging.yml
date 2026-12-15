@@ -1,0 +1,18 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: intervention_events
+models:
+  - name: stg_intervention_events
+    description: One row per event_id. Exact duplicates removed (first load wins).
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_type
+        data_tests:
+          - accepted_values: {arguments: {values: [planned, completed, cancelled, corrected]}}
+      - name: site_id
+        data_tests:
+          - relationships: {arguments: {to: ref('sites'), field: site_id}}

@@ -1,0 +1,16 @@
+name: lab
+version: "0.1.0"
+profile: lab
+model-paths: [models]
+seed-paths: [seeds]
+vars:
+  as_of_date: "2026-03-14"   # pinned "today" so results are reproducible
+models:
+  lab:
+    staging:      {+materialized: view,  +schema: staging}
+    intermediate: {+materialized: view,  +schema: intermediate}
+    marts:        {+materialized: table, +schema: marts}
+seeds:
+  lab: {+schema: staging}
+flags:
+  send_anonymous_usage_stats: false

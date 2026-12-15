@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: fct_interventions
+    description: One row per intervention (current state), incremental merge on intervention_id.
+    columns:
+      - name: intervention_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values: {arguments: {values: [planned, overdue, completed, cancelled]}}
+      - name: actual_minutes
+        description: Only set when status = completed. Latest correction wins over original completion.
+  - name: mart_site_daily
+    description: Daily KPIs per site. completion_rate = completed / (interventions - cancelled).

@@ -1,0 +1,15 @@
+[project]
+name = "data-engineering-lab"
+version = "0.1.0"
+description = "Synthetic interventions pipeline: Python ingestion, DuckDB/BigQuery, dbt."
+requires-python = ">=3.11"
+dependencies = [
+    "dbt-core>=1.10",
+    "dbt-duckdb>=1.10",
+    "dbt-bigquery>=1.10",
+    "duckdb>=1.3",
+    "google-cloud-bigquery>=3.25",
+]
+
+[tool.uv]
+package = false   # scripts, not an installable package
